@@ -3,6 +3,7 @@ export type Invoice = {
   customerEmail: string;
   amountCents: number;
   issuedAt: Date;
+  dueAt: Date;
 };
 
 export function createInvoice(customerEmail: string, amountCents: number): Invoice {
@@ -11,5 +12,6 @@ export function createInvoice(customerEmail: string, amountCents: number): Invoi
     customerEmail,
     amountCents,
     issuedAt: new Date(),
+    dueAt: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000),
   };
 }
